@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedic 占星全盘分析报告 — 2002年10月20日 19:48:20</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --heading: #e6edf3;
+    --accent: #f0883e;
+    --accent2: #58a6ff;
+    --accent3: #7ee787;
+    --accent4: #d2a8ff;
+    --red: #f85149;
+    --yellow: #d29922;
+    --table-head: #1c2333;
+    --table-alt: #12171f;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top Nav */
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex; align-items: center; gap: 16px;
+    font-size: 13px;
+  }
+  .top-bar .logo { color: var(--accent); font-weight: 700; font-size: 16px; white-space: nowrap; }
+  .top-bar .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .top-bar .nav-links a {
+    padding: 4px 10px; border-radius: 6px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); font-size: 12px; white-space: nowrap;
+  }
+  .top-bar .nav-links a:hover { background: var(--border); text-decoration: none; }
+
+  /* Layout */
+  .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  /* Headings */
+  h1 {
+    font-size: 28px; color: var(--heading); margin: 40px 0 8px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--accent);
+  }
+  h2 {
+    font-size: 22px; color: var(--accent); margin: 36px 0 12px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 17px; color: var(--accent2); margin: 24px 0 8px; }
+  h4 { font-size: 15px; color: var(--accent4); margin: 16px 0 6px; }
+
+  p { margin: 8px 0; }
+
+  /* Tables */
+  table {
+    width: 100%; border-collapse: collapse; margin: 12px 0 20px;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 8px 12px; border: 1px solid var(--border);
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--table-head); color: var(--accent); font-weight: 600; }
+  tr:nth-child(even) td { background: var(--table-alt); }
+
+  /* Cards */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 20px; margin: 16px 0;
+  }
+  .card.warn { border-left: 4px solid var(--yellow); }
+  .card.good { border-left: 4px solid var(--accent3); }
+  .card.danger { border-left: 4px solid var(--red); }
+  .card.info { border-left: 4px solid var(--accent2); }
+
+  /* Collapsible */
+  details {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; margin: 12px 0; overflow: hidden;
+  }
+  details summary {
+    padding: 12px 20px; cursor: pointer; font-weight: 600;
+    color: var(--heading); background: var(--table-head);
+    list-style: none; display: flex; align-items: center; gap: 8px;
+  }
+  details summary::before { content: '▶'; font-size: 11px; transition: transform 0.2s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details .inner { padding: 16px 20px; }
+
+  /* Score bar */
+  .score-bar { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+  .score-bar .label { width: 140px; font-size: 13px; text-align: right; }
+  .score-bar .bar-bg {
+    flex: 1; height: 18px; background: var(--border); border-radius: 9px; overflow: hidden;
+  }
+  .score-bar .bar-fill {
+    height: 100%; border-radius: 9px;
+    background: linear-gradient(90deg, var(--red), var(--yellow), var(--accent3));
+    transition: width 0.5s;
+  }
+  .score-bar .val { width: 50px; font-size: 13px; font-weight: 600; }
+
+  /* Print */
+  @media print {
+    .top-bar { display: none; }
+    body { background: #fff; color: #222; font-size: 12px; }
+    .card, details { border-color: #ccc; background: #f9f9f9; }
+    th { background: #eee; color: #333; }
+    h1, h2 { color: #333; border-color: #999; }
+    h3 { color: #555; }
+    .score-bar .bar-bg { background: #ddd; }
+  }
+
+  /* TOC sidebar for wide screens */
+  @media (min-width: 1400px) {
+    .toc-sidebar {
+      position: fixed; left: 20px; top: 60px; width: 240px;
+      max-height: calc(100vh - 80px); overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; font-size: 12px;
+    }
+    .toc-sidebar a { display: block; padding: 3px 6px; color: var(--text); }
+    .toc-sidebar a:hover { color: var(--accent); }
+    .container { margin-left: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="logo">☿ Vedic 占星报告</span>
+  <div class="nav-links">
+    <a href="#s1">基础信息</a>
+    <a href="#s2">行星配置</a>
+    <a href="#s3">SAV/BAV</a>
+    <a href="#s4">Shadbala</a>
+    <a href="#s5">Bhava Bala</a>
+    <a href="#s6">Dasha</a>
+    <a href="#s7">家庭</a>
+    <a href="#s8">事业</a>
+    <a href="#s9">姻缘</a>
+    <a href="#s10">财富</a>
+    <a href="#s11">长相</a>
+    <a href="#s12">健康</a>
+    <a href="#s13">分盘</a>
+    <a href="#s14">瑜伽</a>
+    <a href="#s15">Jaimini</a>
+    <a href="#s16">Nakshatra</a>
+    <a href="#s17">Nadi</a>
+    <a href="#s18">Sudarshana</a>
+    <a href="#s19">特殊检查</a>
+    <a href="#s20">行运</a>
+    <a href="#s21">补救</a>
+    <a href="#s22">评分</a>
+    <a href="#s23">忠告</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<h1 id="s1">一、基础出生信息与盘面概览</h1>
+<!-- ============================================================ -->
+
+<table>
+  <tr><th>项目</th><th>数据</th></tr>
+  <tr><td>出生日期</td><td>2002年10月20日（星期日）</td></tr>
+  <tr><td>出生时间</td><td>19:48:20（夜间出生）</td></tr>
+  <tr><td>上升星座</td><td>金牛座（Taurus / Vrishabha）22°06'</td></tr>
+  <tr><td>上升星宿</td><td>Rohini（毕宿）第四足（Pada 4）→ 巨蟹 Navamsa</td></tr>
+  <tr><td>月亮星座</td><td>天秤座（Libra / Tula）22°13'</td></tr>
+  <tr><td>月亮星宿</td><td>Visakha（氐宿）第一足</td></tr>
+  <tr><td>太阳星座</td><td>天秤座 8°45'（落陷 / Debilitated）</td></tr>
+  <tr><td>Ayanamsa</td><td>Lahiri</td></tr>
+  <tr><td>宫位系统</td><td>Equal House / Sripathi</td></tr>
+</table>
+
+<div class="card info">
+  <p>金牛上升 + Rohini Pada 4 是 Vedic 占星中公认的最具吸引力和创造力的组合之一。Rohini 由月亮主管，Pada 4 落入巨蟹 Navamsa（也由月亮主管），形成双重月亮影响——赋予命主极度敏感的情感天线和强大的创造力。</p>
+</div>
+
+<h2>Chara Karakas（变动指示星）</h2>
+<table>
+  <tr><th>Karaka</th><th>行星</th><th>度数</th><th>含义</th></tr>
+  <tr><td>AK（Atmakaraka）</td><td>金星</td><td>26°54'</td><td>灵魂指示星，灵魂最深的渴望与功课</td></tr>
+  <tr><td>AmK（Amatyakaraka）</td><td>月亮</td><td>22°13'</td><td>事业指示星，职业方向</td></tr>
+  <tr><td>BK（Bhratrikaraka）</td><td>土星</td><td>19°20'</td><td>兄弟指示星</td></tr>
+  <tr><td>MK（Matrikaraka）</td><td>木星</td><td>18°16'</td><td>母亲指示星</td></tr>
+  <tr><td>PiK（Pitrikaraka）</td><td>火星</td><td>11°27'</td><td>父亲指示星（Jaimini）/ 子女指示星</td></tr>
+  <tr><td>GK（Gnatikaraka）</td><td>水星</td><td>9°28'</td><td>疾病/敌人指示星</td></tr>
+  <tr><td>DK（Darakaraka）</td><td>罗睺</td><td>2°41'（反向度数）</td><td>配偶指示星</td></tr>
+</table>
+
+<div class="card warn">
+  <p>AK 金星在自宫天秤座但与 Ketu 紧密合相（相距仅 0°25'）在六宫——灵魂的核心功课与关系、美和服务相关，但伴随着放下执着的深层要求。DK 罗睺在十二宫白羊座——配偶可能与海外或非传统背景有关。</p>
+</div>
+
+<!-- ============================================================ -->
+<h1 id="s2">二、行星配置总览</h1>
+<!-- ============================================================ -->
+
+<table>
+  <tr><th>行星</th><th>星座</th><th>度数</th><th>宫位</th><th>星宿</th><th>星宿足</th><th>状态/备注</th></tr>
+  <tr><td>太阳 ☉</td><td>天秤座</td><td>8°45'</td><td>6宫</td><td>Swati</td><td>Pada 1</td><td>落陷（Debilitated）、Combust 水星</td></tr>
+  <tr><td>月亮 ☽</td><td>天秤座</td><td>22°13'</td><td>6宫</td><td>Visakha</td><td>Pada 1</td><td>Duhkhita、Vikala、Nidra、BAV 1分</td></tr>
+  <tr><td>火星 ♂</td><td>水瓶座</td><td>11°27'</td><td>10宫</td><td>Shatabhisha</td><td>Pada 2</td><td>Shadbala 最强 157.62%</td></tr>
+  <tr><td>水星 ☿</td><td>天秤座</td><td>9°28'</td><td>6宫</td><td>Swati</td><td>Pada 1</td><td>Combust（燃烧）、Krodhi、Duhkhita</td></tr>
+  <tr><td>木星 ♃</td><td>狮子座</td><td>18°16'</td><td>4宫</td><td>P.Phalguni</td><td>Pada 2</td><td>BAV 五宫满分8分</td></tr>
+  <tr><td>金星 ♀</td><td>天秤座</td><td>26°54'</td><td>6宫</td><td>Visakha</td><td>Pada 3</td><td>自宫（Own Sign）、AK、Pushkara Navamsa</td></tr>
+  <tr><td>土星 ♄</td><td>双子座</td><td>19°20'</td><td>2宫</td><td>Ardra</td><td>Pada 4</td><td>逆行（R）、Yogakaraka、与 Maandi/Gulika 同宫</td></tr>
+  <tr><td>罗睺 ☊</td><td>白羊座</td><td>27°19'</td><td>12宫</td><td>Krittika</td><td>Pada 1</td><td>DK、Pushkara Navamsa</td></tr>
+  <tr><td>Ketu ☋</td><td>天秤座</td><td>27°19'</td><td>6宫</td><td>Visakha</td><td>Pada 3</td><td>与 AK 金星合相 0°25'、Pushkara Navamsa</td></tr>
+</table>
+
+<h3>行星分布特征</h3>
+<div class="card danger">
+  <p><strong>六宫行星聚集（5颗）：</strong>太阳、月亮、水星、金星、Ketu 全部集中在天秤座六宫。这是全盘最显著的特征——大量的生命能量被导向六宫事务（健康、竞争、服务、敌人、债务）。六宫是 Upachaya 宫（成长宫），意味着这些领域的困难会随着时间推移而改善。</p>
+</div>
+
+<div class="card good">
+  <p><strong>火星独守十宫：</strong>全盘 Shadbala 最强的行星独自坐镇事业宫，赋予命主强大的事业行动力和公众影响力。</p>
+</div>
+
+<div class="card info">
+  <p><strong>木星独守四宫：</strong>自然大吉星在家庭和教育宫位，提供内在安宁和教育方面的祝福。</p>
+</div>
+
+<!-- ============================================================ -->
+<h1 id="s3">三、Ashtakavarga 八分力量分析</h1>
+<!-- ============================================================ -->
+
+<h2>SAV（Sarvashtakavarga）总分</h2>
+<table>
+  <tr><th>宫位</th><th>星座</th><th>SAV 分数</th><th>评级</th><th>关键行星</th></tr>
+  <tr><td>1宫</td><td>金牛</td><td>21</td><td style="color:var(--red)">极低</td><td>空</td></tr>
+  <tr><td>2宫</td><td>双子</td><td>27</td><td style="color:var(--yellow)">偏低</td><td>土星(R)、Maandi、Gulika</td></tr>
+  <tr><td>3宫</td><td>巨蟹</td><td>28</td><td>中等</td><td>空</td></tr>
+  <tr><td>4宫</td><td>狮子</td><td>29</td><td>中等</td><td>木星</td></tr>
+  <tr><td>5宫</td><td>处女</td><td style="color:var(--accent3);font-weight:700">42</td><td style="color:var(--accent3)">极高（全盘最高）</td><td>空</td></tr>
+  <tr><td>6宫</td><td>天秤</td><td>21</td><td style="color:var(--red)">极低</td><td>太阳、月亮、水星、金星、Ketu</td></tr>
+  <tr><td>7宫</td><td>天蝎</td><td>24</td><td style="color:var(--yellow)">偏低</td><td>空</td></tr>
+  <tr><td>8宫</td><td>射手</td><td>22</td><td style="color:var(--red)">低</td><td>空</td></tr>
+  <tr><td>9宫</td><td>摩羯</td><td>31</td><td style="color:var(--accent3)">中等偏上</td><td>空</td></tr>
+  <tr><td>10宫</td><td>水瓶</td><td>22</td><td style="color:var(--red)">低</td><td>火星</td></tr>
+  <tr><td>11宫</td><td>双鱼</td><td>30</td><td>中等偏上</td><td>空</td></tr>
+  <tr><td>12宫</td><td>白羊</td><td style="color:var(--accent3);font-weight:700">38</td><td style="color:var(--accent3)">高</td><td>罗睺</td></tr>
+</table>
+<p>SAV 总分：337（平均每宫 28.08）。五宫 42 分和十二宫 38 分是两个显著的高点；一宫和六宫 21 分是两个显著的低点。</p>
+
+<h2>BAV（Bhinnashtakavarga）关键数据</h2>
+<table>
+  <tr><th>行星</th><th>所在宫位 BAV</th><th>评价</th></tr>
+  <tr><td>太阳</td><td>4分</td><td>中等偏低</td></tr>
+  <tr><td>月亮</td><td style="color:var(--red);font-weight:700">1分</td><td style="color:var(--red)">极低（全盘最低）</td></tr>
+  <tr><td>火星</td><td>4分</td><td>中等</td></tr>
+  <tr><td>水星</td><td>5分</td><td>中等偏上</td></tr>
+  <tr><td>木星（五宫BAV）</td><td style="color:var(--accent3);font-weight:700">8分</td><td style="color:var(--accent3)">满分（全盘最高）</td></tr>
+  <tr><td>金星</td><td>5分</td><td>中等偏上</td></tr>
+  <tr><td>土星</td><td>4分</td><td>中等</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h1 id="s4">四、Shadbala 六种力量分析</h1>
+<!-- ============================================================ -->
+
+<table>
+  <tr><th>行星</th><th>Shadbala 总分</th><th>所需最低</th><th>百分比</th><th>IshtaPhala</th><th>KashtaPhala</th><th>净效果</th></tr>
+  <tr><td>太阳</td><td>346.50</td><td>390</td><td style="color:var(--red)">88.85%</td><td style="color:var(--red)">2.83</td><td style="color:var(--red)">49.18</td><td style="color:var(--red)">极凶</td></tr>
+  <tr><td>月亮</td><td>397.47</td><td>300</td><td>132.49%</td><td>14.62</td><td style="color:var(--red)">52.72</td><td style="color:var(--red)">凶多吉少</td></tr>
+  <tr><td>火星</td><td>472.86</td><td>300</td><td style="color:var(--accent3);font-weight:700">157.62%</td><td style="color:var(--accent3);font-weight:700">50.11</td><td>14.72</td><td style="color:var(--accent3)">极吉</td></tr>
+  <tr><td>水星</td><td>438.32</td><td>420</td><td>104.36%</td><td>22.43</td><td>28.67</td><td>中性偏凶</td></tr>
+  <tr><td>木星</td><td>472.86</td><td>390</td><td>121.25%</td><td>29.59</td><td>24.25</td><td>吉</td></tr>
+  <tr><td>金星</td><td>326.83</td><td>330</td><td style="color:var(--yellow)">99.04%</td><td>24.75</td><td>22.50</td><td>中性偏吉</td></tr>
+  <tr><td>土星</td><td>266.17</td><td>300</td><td style="color:var(--red)">88.72%</td><td>14.87</td><td>37.78</td><td style="color:var(--yellow)">凶多吉少</td></tr>
+</table>
+
+<div class="card good">
+  <p><strong>火星</strong>是全盘 Shadbala 最强的行星（157.62%），IshtaPhala 最高（50.11），KashtaPhala 最低之一（14.72）。火星在十宫的强大力量是命主事业成就的最大保障。</p>
+</div>
+<div class="card danger">
+  <p><strong>太阳</strong>的 IshtaPhala 仅 2.83（全盘最低），KashtaPhala 高达 49.18——太阳落陷在六宫的负面效果在 Shadbala 中得到了量化确认。<strong>月亮</strong>的 KashtaPhala 52.72 是全盘最高——情绪和心理层面的困难是最突出的挑战。</p>
+</div>
+
+<!-- ============================================================ -->
+<h1 id="s5">五、Bhava Bala 宫位力量分析</h1>
+<!-- ============================================================ -->
+
+<table>
+  <tr><th>宫位</th><th>Bhava Bala (Rupas)</th><th>评级</th></tr>
+  <tr><td>1宫</td><td>5.44</td><td style="color:var(--red)">最低</td></tr>
+  <tr><td>2宫</td><td>5.72</td><td style="color:var(--yellow)">偏低</td></tr>
+  <tr><td>3宫</td><td>8.79</td><td style="color:var(--accent3)">高</td></tr>
+  <tr><td>4宫</td><td>4.96</td><td style="color:var(--red)">低</td></tr>
+  <tr><td>5宫</td><td>7.31</td><td>中等偏上</td></tr>
+  <tr><td>6宫</td><td>6.30</td><td>中等</td></tr>
+  <tr><td>7宫</td><td style="color:var(--accent3);font-weight:700">8.91</td><td style="color:var(--accent3)">最高</td></tr>
+  <tr><td>8宫</td><td>8.17</td><td>高</td></tr>
+  <tr><td>9宫</td><td>6.03</td><td>中等</td></tr>
+  <tr><td>10宫</td><td>6.28</td><td>中等</td></tr>
+  <tr><td>11宫</td><td>8.81</td><td style="color:var(--accent3)">高</td></tr>
+  <tr><td>12宫</td><td>7.31</td><td>中等偏上</td></tr>
+</table>
+
+<p>七宫 Bhava Bala 最高（8.91 rupas）——婚姻和合作关系领域有强大的内在潜力，但需要克服 SAV 偏低（24分）的环境阻力。一宫 Bhava Bala 最低（5.44），与一宫 SAV 21分一致——身体活力和自我表达需要持续关注。</p>
+
+<!-- ============================================================ -->
+<h1 id="s6">六、Vimshottari Dasha 大运系统</h1>
+<!-- ============================================================ -->
+
+<h2>大运总览</h2>
+<table>
+  <tr><th>大运</th><th>起始</th><th>结束</th><th>年龄段</th><th>核心主题</th></tr>
+  <tr><td>月亮</td><td>2002.4.28</td><td>2012.4.28</td><td>0-9岁</td><td>情绪基础建设，早年健康挑战</td></tr>
+  <tr><td>火星</td><td>2012.4.28</td><td>2019.4.28</td><td>9-16岁</td><td>行动力觉醒，独立性发展</td></tr>
+  <tr><td style="color:var(--accent);font-weight:700">罗睺（当前）</td><td>2019.4.28</td><td>2037.4.28</td><td>16-34岁</td><td>变革、海外、婚姻、灵性探索</td></tr>
+  <tr><td>木星</td><td>2037.4.28</td><td>2053.4.28</td><td>34-50岁</td><td>稳定、内在成长、收入增长</td></tr>
+  <tr><td>土星</td><td>2053.4.28</td><td>2072.4.28</td><td>50-69岁</td><td>事业巅峰、社会地位确立</td></tr>
+</table>
+
+<h2>罗睺大运子运详细时间线</h2>
+<table>
+  <tr><th>子运</th><th>起始</th><th>结束</th><th>年龄</th><th>核心预测</th></tr>
+  <tr><td>罗睺/罗睺</td><td>2019.4.28</td><td>2022.1.10</td><td>16-18</td><td>环境巨变，方向探索，疫情影响</td></tr>
+  <tr><td>罗睺/木星</td><td>2022.1.10</td><td>2024.6.5</td><td>18-20</td><td>教育进展，内心安定，进入大学</td></tr>
+  <tr><td style="color:var(--accent);font-weight:700">罗睺/土星（当前）</td><td>2024.6.5</td><td>2027.4.11</td><td>20-23</td><td>严肃建设期，财务纪律，学业压力</td></tr>
+  <tr><td>罗睺/水星</td><td>2027.4.11</td><td>2029.10.29</td><td>23-26</td><td>学业突破，专业认证，收入改善</td></tr>
+  <tr><td>罗睺/Ketu</td><td>2029.10.29</td><td>2030.11.16</td><td>26-27</td><td>灵性转化，放手旧模式</td></tr>
+  <tr><td>罗睺/金星</td><td>2030.11.16</td><td>2033.11.16</td><td>27-30</td><td>婚姻关键期，事业转折，子女可能</td></tr>
+  <tr><td>罗睺/太阳</td><td>2033.11.16</td><td>2034.10.10</td><td>30-31</td><td>自信挑战，权威冲突，Neechabhanga 潜力</td></tr>
+  <tr><td>罗睺/月亮</td><td>2034.10.10</td><td>2036.4.10</td><td>31-32</td><td style="color:var(--red)">心理健康高危期，需提前建立支持系统</td></tr>
+  <tr><td>罗睺/火星</td><td>2036.4.10</td><td>2037.4.28</td><td>32-34</td><td>事业突破，行动力巅峰，罗睺大运有力收尾</td></tr>
+</table>
+
+<details>
+  <summary>罗睺/土星子运（2024.6-2027.4）当前运势详解</summary>
+  <div class="inner">
+    <p>这是命主当前正在经历的子运。土星逆行在二宫双子座，与 Maandi/Gulika 同宫，作为 Yogakaraka（九宫和十宫主）。</p>
+    <h4>财务方面</h4>
+    <p>可能感到压力——需要更加节俭或面临意外支出。土星在二宫要求财务纪律和长期规划。Maandi/Gulika 的存在可能带来隐藏的财务障碍或意外的经济负担。</p>
+    <h4>学业方面</h4>
+    <p>可能感到沉重——土星的纪律性要求扎实的学习，但过程可能枯燥或压力大。好消息是土星是 Yogakaraka，这些努力最终会转化为事业基础。</p>
+    <h4>言语与沟通</h4>
+    <p>二宫代表言语，土星在此可能导致说话更加谨慎、严肃或有时过于直接。双子座的土星可能带来对沟通方式的重新审视。</p>
+    <h4>家庭关系</h4>
+    <p>二宫也代表家庭，土星逆行可能带来家庭责任的加重或与家人的紧张关系。</p>
+    <h4>心理健康</h4>
+    <p>罗睺（焦虑、困惑）+ 土星（压抑、沉重）的组合可能加重情绪负担。建议在这个时期建立规律的身心保健习惯。</p>
+    <div class="card good">
+      <p><strong>核心信息：</strong>这个子运是在打地基。土星作为 Yogakaraka 在二宫的工作是建立财务纪律、沟通能力和家庭责任感——这些都是未来事业成功的基石。现在感觉到的压力和限制，在回顾时会被认识到是必要的成长过程。</p>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>罗睺/水星子运（2027.4-2029.10）突破期预测</summary>
+  <div class="inner">
+    <p>水星主管五宫（SAV 42分，全盘最高）和二宫（财富），在六宫天秤座。</p>
+    <p>学业或专业认证方面可能取得重大成就——五宫的极高 SAV 通过水星被激活，可能获得重要的学位、证书或专业资格。智力和沟通能力将达到高峰。财务状况可能开始改善。但六宫的位置暗示这些成就是通过竞争和克服困难获得的。健康方面需要注意神经系统和呼吸系统。</p>
+  </div>
+</details>
+
+<details>
+  <summary>罗睺/金星子运（2030.11-2033.11）婚姻关键期</summary>
+  <div class="inner">
+    <p>金星是 AK（灵魂指示星）和上升主星，罗睺是 DK（配偶指示星）——两者的子运组合直接指向婚姻事件。</p>
+    <p>罗睺（DK）在十二宫白羊座 Pushkara Navamsa——配偶可能与海外有关联，或婚姻可能在海外发生。金星在天秤座自宫且在 Pushkara Navamsa——灵魂层面对这段关系有深层的业力支持。但金星与 Ketu 合相在六宫——婚姻可能伴随挑战，需要双方共同努力克服。</p>
+    <p>这个时期也可能是事业上的重要转折点——金星作为上升主星被激活，命主的个人身份和公众形象可能经历重大变化。子女的到来也可能在这个时期。</p>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<h1 id="s7">七、家庭关系分析</h1>
+<!-- ============================================================ -->
+
+<h2>与母亲的关系</h2>
+<div class="card good">
+  <p>MK（母亲指示星）木星在四宫狮子座——四宫是母亲的自然宫位，木星是自然大吉星，这是与母亲关系积极的最强指标。D-12 中木星在自宫双鱼座 + 月亮在自宫巨蟹座——进一步确认母亲是命主人生中最温暖和最支持性的关系之一。母亲可能是一个有智慧、有信仰且慷慨的人。</p>
+  <p><strong>评分：8.5/10</strong></p>
+</div>
+
+<h2>与父亲的关系</h2>
+<div class="card danger">
+  <p>太阳（自然父亲指示星）落陷在六宫天秤座，IshtaPhala 仅 2.83（全盘最低），KashtaPhala 49.18（全盘第二高）。九宫主土星逆行在二宫与 Maandi/Gulika 同宫。D-12 中太阳在水瓶座（敌方星座）接近 D-12 上升点——父亲的影响深远但可能包含挑战和需要克服的困难。</p>
+  <p>与父亲的关系可能经历权力斗争、距离感或沟通障碍。但 Neechabhanga Raja Yoga（火星在角宫消除太阳落陷）暗示通过自身努力可以改善这段关系。</p>
+  <p><strong>评分：4/10</strong></p>
+</div>
+
+<h2>兄弟姐妹</h2>
+<p>BK 土星逆行在二宫与 Maandi/Gulika 同宫。D-3 中土星在狮子座接近上升点（敌方星座）。兄弟姐妹的数量可能较少，关系可能有距离感或复杂性。但 D-3 中火星在白羊座自宫（九宫），命主自身的勇气和独立性很强。</p>
+
+<h2>子女</h2>
+<div class="card good">
+  <p>五宫 SAV 42分（全盘最高），木星 BAV 在五宫满分8分。D-7 中木星在射手座自宫，太阳与木星同宫——子女方面的前景积极。命主可能有1-2个子女，子女可能在智慧和教育方面表现优异。子女的到来可能在罗睺/金星子运（2030-2033）或木星大运（2037年起）。</p>
+  <p><strong>评分：7.5/10</strong></p>
+</div>
+
+<!-- ============================================================ -->
+<h1 id="s8">八、事业分析</h1>
+<!-- ============================================================ -->
+
+<h2>核心事业指标</h2>
+<p>火星在水瓶座十宫，Shadbala 全盘最强（157.62%），IshtaPhala 最高（50.11）。十宫主土星是 Yogakaraka（九宫和十宫主）。AmK（事业指示星）月亮在六宫天秤座——事业与服务、问题解决和竞争相关。</p>
+
+<h2>D-10 Dasamsa 分析</h2>
+<p>D-10 上升大约在射手座。关键配置：</p>
+<table>
+  <tr><th>行星</th><th>D-10 位置</th><th>D-10 宫位（从射手上升）</th><th>事业含义</th></tr>
+  <tr><td>月亮</td><td>射手座 12°</td><td>1宫（上升附近）</td><td>事业与个人身份紧密绑定</td></tr>
+  <tr><td>土星</td><td>射手座 13°</td><td>1宫（上升附近）</td><td>Yogakaraka 在 D-10 上升，事业最终成就显著</td></tr>
+  <tr><td>木星</td><td>水瓶座 3°</td><td>3宫</td><td>沟通、写作、教学是事业核心技能</td></tr>
+  <tr><td>水星</td><td>水瓶座 5°</td><td>3宫</td><td>创新思维和技术能力</td></tr>
+  <tr><td>火星</td><td>双子座 25°</td><td>7宫</td><td>合作伙伴关系和竞争是重要主题</td></tr>
+  <tr><td>金星</td><td>巨蟹座 29°</td><td>8宫</td><td>研究、调查、心理学等深层领域</td></tr>
+  <tr><td>太阳</td><td>摩羯座 28°</td><td>2宫</td><td>政府、管理、组织结构</td></tr>
+</table>
+
+<h2>最佳事业方向（按优先级）</h2>
+<div class="card info">
+  <p><strong>第一选择：</strong>技术/IT 领域的分析或咨询工作——数据科学、人工智能、信息安全、软件工程。（水瓶座十宫火星 + D-10 三宫水瓶座木星和水星）</p>
+  <p><strong>第二选择：</strong>教育或研究领域——大学教授、研究员、教育技术开发者。（五宫 SAV 42分 + 木星在四宫 + Karakamsha 在双子座）</p>
+  <p><strong>第三选择：</strong>法律或咨询服务——法律咨询、企业咨询、调解服务。（天秤座六宫行星聚集 + 水星外交能力）</p>
+  <p><strong>第四选择：</strong>医疗或心理健康领域。（六宫强调 + Shatabhisha 星宿"百位医者" + 月亮 AmK 在六宫）</p>
+  <p><strong>强烈建议海外发展：</strong>罗睺在十二宫高 SAV + 火星主管十二宫 + D-10 暗示国际合作。</p>
+</div>
+
+<h2>事业发展时间线</h2>
+<table>
+  <tr><th>年龄段</th><th>时期</th><th>阶段</th><th>说明</th></tr>
+  <tr><td>20-27岁</td><td>2024-2030</td><td>基础建设期</td><td>积累专业技能和资格认证</td></tr>
+  <tr><td>27-34岁</td><td>2030-2037</td><td>事业起飞期</td><td>罗睺/金星和罗睺/火星子运带来重要机遇</td></tr>
+  <tr><td>34-50岁</td><td>2037-2053</td><td>稳定深化期</td><td>木星大运，可能转向教育或研究方向</td></tr>
+  <tr><td>50岁以后</td><td>2053-</td><td>巅峰期</td><td>土星 Yogakaraka 大运，社会地位确立</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h1 id="s9">九、婚姻与关系分析</h1>
+<!-- ============================================================ -->
+
+<h2>核心婚姻指标</h2>
+<table>
+  <tr><th>指标</th><th>数据</th><th>含义</th></tr>
+  <tr><td>七宫主</td><td>火星（天蝎座主星）在十宫水瓶座</td><td>配偶可能与事业相关</td></tr>
+  <tr><td>七宫 SAV</td><td>24分（偏低）</td><td>婚姻环境有挑战</td></tr>
+  <tr><td>七宫 Bhava Bala</td><td>8.91 rupas（全盘最高）</td><td>婚姻内在潜力极强</td></tr>
+  <tr><td>DK（配偶星）</td><td>罗睺在十二宫白羊座</td><td>配偶可能与海外/非传统背景有关</td></tr>
+  <tr><td>DK Navamsa</td><td>Pushkara Navamsa（射手座）</td><td>深层业力支持</td></tr>
+  <tr><td>金星（关系指示星）</td><td>自宫天秤座六宫，与 Ketu 合相 0°25'</td><td>关系中需要学会放下执着</td></tr>
+  <tr><td>金星 Navamsa</td><td>Pushkara Navamsa（双子座）</td><td>深层业力支持</td></tr>
+  <tr><td>UL（Upapada Lagna）</td><td>射手座（八宫）</td><td>婚姻涉及深层转化</td></tr>
+  <tr><td>A7（Darapada）</td><td>水瓶座（十宫）</td><td>可能通过工作认识配偶</td></tr>
+</table>
+
+<h3>配偶可能特征</h3>
+<p>独立、有行动力（火星主管七宫）；可能来自不同文化背景或与海外有关联（罗睺 DK 在十二宫）；有哲学或灵性倾向（UL 在射手座）；可能在外表或气质上有某种不寻常的吸引力（罗睺的影响）。</p>
+
+<h3>婚姻挑战</h3>
+<p>金星+Ketu 在六宫暗示命主可能在关系中经历"理想与现实的落差"——Ketu 代表前世的记忆和超脱，可能导致对伴侣有不切实际的期望。六宫的位置暗示婚姻中可能有需要解决的日常冲突或健康问题。</p>
+
+<h3>婚姻积极面</h3>
+<p>罗睺 DK + 金星 AK + Ketu 三颗行星都在 Pushkara Navamsa——深层业力支持极强。七宫 Bhava Bala 全盘最高——婚姻内在潜力很强。UL 主星木星在四宫角宫——婚姻有稳定基础。</p>
+
+<div class="card info">
+  <p><strong>最佳婚姻时间窗口：</strong>27-30岁（罗睺/金星子运，2030-2033）。</p>
+</div>
+
+<!-- ============================================================ -->
+<h1 id="s10">十、财富分析</h1>
+<!-- ============================================================ -->
+
+<h2>核心财富指标</h2>
+<p>二宫（财富宫）SAV 27分偏低，土星逆行 + Maandi/Gulika 同宫——财富积累缓慢但稳定。十一宫（收入宫）SAV 30分中等偏上。五宫 SAV 42分（最高）——智慧和专业技能是最大的财富来源。</p>
+
+<h2>D-2 Hora 分析</h2>
+<table>
+  <tr><th>Hora</th><th>行星</th><th>数量</th></tr>
+  <tr><td>月亮 Hora（夜间出生更有利）</td><td>月亮、木星、金星、土星</td><td>4颗</td></tr>
+  <tr><td>太阳 Hora</td><td>太阳、火星、水星</td><td>3颗</td></tr>
+</table>
+<p>木星（十一宫主，收入）、金星（上升主）、土星（Yogakaraka）三颗与事业和收入最相关的行星都在月亮 Hora 中——对夜间出生的命主有利。</p>
+
+<h2>Dhana Yoga（财富瑜伽）</h2>
+<p>二宫主水星在六宫，十一宫主木星在四宫。从水星看木星在第十一位（吉祥位置）——构成间接的 Dhana Yoga，财富通过智力努力和服务来积累。</p>
+
+<h2>财务建议</h2>
+<div class="card info">
+  <p>尽早建立储蓄和投资习惯；投资方向偏向保守和长期；避免不必要的债务；积极寻求海外工作或国际合作机会；通过专业技能而非体力劳动来创造财富。</p>
+  <p><strong>财务改善关键时期：</strong>罗睺/水星子运（2027-2029）和木星大运（2037-2053）。</p>
+</div>
+
+<!-- ============================================================ -->
+<h1 id="s11">十一、外貌与长相分析</h1>
+<!-- ============================================================ -->
+
+<p>金牛上升 + Rohini Nakshatra 是 Vedic 占星中公认的最具吸引力的组合之一。Rohini 在神话中是月亮最美丽的妻子，赋予命主天生的魅力和吸引力。</p>
+
+<h3>外貌特征推断</h3>
+<table>
+  <tr><th>影响因素</th><th>特征</th></tr>
+  <tr><td>金牛上升</td><td>体格偏壮实或丰满，面部轮廓柔和，嘴唇丰满，颈部可能较粗或有特征</td></tr>
+  <tr><td>Rohini Nakshatra</td><td>大而明亮的眼睛，皮肤光滑，整体气质温和而有吸引力</td></tr>
+  <tr><td>上升主金星在自宫天秤座</td><td>增强美感和对称性，可能有艺术气质</td></tr>
+  <tr><td>一宫 SAV 21分（极低）</td><td>体质可能偏弱，容易疲劳，需要注意健康维护</td></tr>
+  <tr><td>火星在十宫水瓶座</td><td>公众形象中有行动力和决断力的元素</td></tr>
+  <tr><td>月亮在天秤座</td><td>面部可能有对称美感，表情丰富</td></tr>
+</table>
+<p><strong>评分：7.5/10</strong>——天生条件优越（Rohini + 金牛 + 金星自宫），但一宫 SAV 极低削弱了体质和活力的外在表现。</p>
+
+<!-- ============================================================ -->
+<h1 id="s12">十二、健康分析</h1>
+<!-- ============================================================ -->
+
+<div class="card danger">
+  <h3>首要关注：心理健康</h3>
+  <p>月亮在六宫 BAV 1分、KashtaPhala 52.72（全盘最高）、状态标记为 Duhkhita（痛苦）、Vikala（残缺）、Nidra（睡眠）。这是全盘最需要关注的健康指标。</p>
+  <p>建议：规律冥想或正念练习；保持充足睡眠；情绪低落时及时寻求专业支持；避免过度孤立。</p>
+</div>
+
+<table>
+  <tr><th>关注领域</th><th>指标来源</th><th>建议</th></tr>
+  <tr><td>消化系统/肝脏</td><td>月亮在 Visakha（与肝脏相关），六宫行星聚集</td><td>规律饮食，定期检查肝功能</td></tr>
+  <tr><td>肾脏/生殖系统</td><td>金星在六宫，Ketu 合相</td><td>充足水分摄入，定期体检</td></tr>
+  <tr><td>神经系统</td><td>水星在六宫，状态标记"愤怒"</td><td>放松技巧，减少咖啡因</td></tr>
+  <tr><td>心脏/视力</td><td>太阳落陷在六宫</td><td>定期检查心脏和眼睛，适度有氧运动</td></tr>
+  <tr><td>小腿/脚踝</td><td>火星在水瓶座（对应小腿）</td><td>运动时注意保护</td></tr>
+  <tr><td>口腔/牙齿</td><td>土星+Maandi/Gulika 在二宫</td><td>定期看牙医</td></tr>
+</table>
+
+<h3>需要特别注意的健康时期</h3>
+<p>罗睺/月亮子运（2034-2036）——月亮所有负面指标可能被激活。罗睺/太阳子运（2033-2034）——太阳落陷影响可能表现为活力下降。</p>
+
+<h3>健康管理最佳实践</h3>
+<p>瑜伽（尤其是 Pranayama 呼吸法）；规律作息；素食或减少肉类摄入（金牛上升 + 金星 AK 暗示素食可能更适合）；定期户外活动（补充太阳能量）。</p>
+
+<!-- ============================================================ -->
+<h1 id="s13">十三、分盘（Varga）深度分析</h1>
+<!-- ============================================================ -->
+
+<details>
+  <summary>D-9 Navamsa（九分盘）——婚姻与灵魂目的</summary>
+  <div class="inner">
+    <h4>Pushkara Navamsa 行星</h4>
+    <table>
+      <tr><th>行星</th><th>Rasi 位置</th><th>Navamsa 位置</th><th>Pushkara?</th></tr>
+      <tr><td>金星（AK）</td><td>天秤 26°54'</td><td>双子座</td><td style="color:var(--accent3)">是 ✓</td></tr>
+      <tr><td>Ketu</td><td>天秤 27°19'</td><td>双子座</td><td style="color:var(--accent3)">是 ✓</td></tr>
+      <tr><td>罗睺（DK）</td><td>白羊 27°19'</td><td>射手座</td><td style="color:var(--accent3)">是 ✓</td></tr>
+      <tr><td>太阳</td><td>天秤 8°45'</td><td>射手座</td><td>否</td></tr>
+      <tr><td>月亮</td><td>天秤 22°13'</td><td>白羊座</td><td>否</td></tr>
+      <tr><td>水星</td><td>天秤 9°28'</td><td>射手座</td><td>否</td></tr>
+      <tr><td>木星</td><td>狮子 18°16'</td><td>摩羯座</td><td>否</td></tr>
+      <tr><td>火星</td><td>水瓶 11°27'</td><td>金牛座</td><td>否</td></tr>
+      <tr><td>土星</td><td>双子 19°20'</td><td>天蝎座</td><td>否</td></tr>
+    </table>
+    <div class="card good">
+      <p>三颗与灵性和婚姻最相关的行星（AK 金星、Ketu、DK 罗睺）都落在 Pushkara Navamsa——这是一个非常有意义的发现，说明灵魂层面和婚姻方面有深层的业力祝福。</p>
+    </div>
+    <h4>Vargottama 检查</h4>
+    <p>没有行星处于 Vargottama 状态（Rasi 和 Navamsa 落入相同星座）。</p>
+    <h4>Navamsa 上升</h4>
+    <p>Navamsa 上升在巨蟹座——月亮主管，进一步强化了情感敏感性和家庭导向。</p>
+  </div>
+</details>
+
+<details>
+  <summary>D-10 Dasamsa（十分盘）——事业</summary>
+  <div class="inner">
+    <p>D-10 上升大约在射手座。月亮和土星在 D-10 上升附近（射手座），木星和水星在 D-10 三宫（水瓶座），火星在 D-10 七宫（双子座），金星在 D-10 八宫（巨蟹座）。</p>
+    <p>D-10 上升射手座 + 月亮和土星在上升附近 = 事业与教育、哲学、国际事务、管理相关。木星和水星在 D-10 三宫水瓶座 = 沟通、技术、创新是事业核心技能。火星在 D-10 七宫双子座 = 合作伙伴关系和竞争在事业中扮演重要角色。</p>
+  </div>
+</details>
+
+<details>
+  <summary>D-12 Dwadasamsa（十二分盘）——父母关系</summary>
+  <div class="inner">
+    <p>D-12 上升大约在水瓶座。</p>
+    <table>
+      <tr><th>行星</th><th>D-12 位置</th><th>含义</th></tr>
+      <tr><td>木星（MK）</td><td>双鱼座（自宫）</td><td style="color:var(--accent3)">母亲关系极佳的最强确认</td></tr>
+      <tr><td>月亮</td><td>巨蟹座（自宫）</td><td style="color:var(--accent3)">母亲的情感支持稳固</td></tr>
+      <tr><td>太阳</td><td>水瓶座（敌方星座，接近D-12上升）</td><td style="color:var(--yellow)">父亲影响深远但包含挑战</td></tr>
+      <tr><td>土星</td><td>天蝎座</td><td>家族业力中的责任和限制主题</td></tr>
+    </table>
+    <div class="card good">
+      <p>D-12 中木星在自宫双鱼座 + 月亮在自宫巨蟹座——两颗与母亲最相关的行星都在自宫，这是与母亲关系积极的最强确认。母亲是命主人生中最温暖和最支持性的存在。</p>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>D-7 Saptamsa（七分盘）——子女</summary>
+  <div class="inner">
+    <p>D-7 中木星在射手座自宫，太阳与木星同宫。木星作为五宫的自然指示星在 D-7 自宫是子女方面极为吉祥的配置。太阳同宫暗示可能有一个有领导力或权威气质的孩子（可能是男孩）。</p>
+    <p>子女数量可能为1-2个。子女可能在智慧和教育方面表现优异。到来时间可能在罗睺/金星子运（2030-2033）或木星大运（2037年起）。</p>
+  </div>
+</details>
+
+<details>
+  <summary>D-4 Chaturthamsa（四分盘）——不动产</summary>
+  <div class="inner">
+    <p>D-4 上升大约在狮子座。木星在 D-4 天蝎座（从狮子上升算第四宫）——木星在 D-4 的第四宫本身，这是不动产方面极为吉祥的配置。</p>
+    <table>
+      <tr><th>行星</th><th>D-4 位置</th><th>D-4 宫位</th><th>含义</th></tr>
+      <tr><td>木星</td><td>天蝎座</td><td>4宫</td><td style="color:var(--accent3)">直接暗示拥有不动产，可能通过继承</td></tr>
+      <tr><td>土星</td><td>处女座</td><td>2宫</td><td>通过自身努力积累固定资产，过程缓慢</td></tr>
+      <tr><td>金星</td><td>水瓶座</td><td>7宫</td><td>可能通过婚姻获得不动产</td></tr>
+    </table>
+    <p><strong>评分：7/10</strong>——命主会拥有不动产，获取途径包括家庭继承、婚姻和自身努力。时间上可能在土星成熟（36岁左右）之后更为顺利。</p>
+  </div>
+</details>
+
+<details>
+  <summary>D-16 Shodasamsa（十六分盘）——车辆与舒适</summary>
+  <div class="inner">
+    <p>D-16 上升大约在白羊座。金星在 D-16 摩羯座（第十宫）——物质舒适通过事业努力获得，非轻松享福。木星在 D-16 双子座（第三宫）——幸福感更多来自智力活动和学习。</p>
+    <p>物质舒适的获得与事业努力直接相关，不是天生享福的配置，但通过努力可以达到相当的物质水平。</p>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<h1 id="s14">十四、重要瑜伽（Yogas）分析</h1>
+<!-- ============================================================ -->
+
+<h2>已形成的瑜伽</h2>
+
+<details>
+  <summary>Budha-Aditya Yoga（水星-太阳合相瑜伽）</summary>
+  <div class="inner">
+    <p>太阳和水星在天秤座六宫合相。赋予智力、学术能力和沟通技巧。但太阳落陷削弱了效果——智力能力存在但可能被自信心不足所掩盖。六宫的位置将能量导向服务、问题解决和竞争领域。</p>
+  </div>
+</details>
+
+<details>
+  <summary>Viparita Raja Yoga（逆转王者瑜伽）</summary>
+  <div class="inner">
+    <p>六宫主金星在六宫自宫——困难宫的主星在自己的困难宫中，反而能将困难转化为力量。命主可能通过克服健康问题、击败竞争对手或解决他人的问题来获得成功和认可。</p>
+  </div>
+</details>
+
+<details>
+  <summary>Neechabhanga Raja Yoga（落陷消除王者瑜伽）</summary>
+  <div class="inner">
+    <p>太阳在天秤座落陷。消除条件：太阳高升星座白羊座的主星火星在角宫（火星在十宫——满足）。太阳的落陷得到了部分消除。</p>
+    <p>特点：先经历低谷，然后通过自身努力实现超越，最终达到的高度可能超过从未经历落陷的人。</p>
+  </div>
+</details>
+
+<details>
+  <summary>Raja Yoga（王者瑜伽）</summary>
+  <div class="inner">
+    <p><strong>金星（一宫主）与太阳（四宫主）在六宫合相</strong>——角宫主之间的合相，但发生在六宫（困难宫），形成受损的 Raja Yoga。效果通过克服困难来实现。</p>
+    <p><strong>金星（一宫主）与水星（五宫主）在六宫合相</strong>——经典 Raja Yoga，但同样发生在六宫。暗示通过智慧和服务获得地位和认可，过程伴随挑战。</p>
+    <p><strong>土星同时主管九宫和十宫</strong>——本身就是 Yogakaraka，任何积极配置都具有 Raja Yoga 效果。</p>
+  </div>
+</details>
+
+<details>
+  <summary>其他瑜伽检查</summary>
+  <div class="inner">
+    <table>
+      <tr><th>瑜伽</th><th>是否形成</th><th>说明</th></tr>
+      <tr><td>Gajakesari Yoga</td><td style="color:var(--red)">否</td><td>木星和月亮不在互相的角宫位置</td></tr>
+      <tr><td>Amala Yoga</td><td style="color:var(--red)">否</td><td>十宫无自然吉星</td></tr>
+      <tr><td>Sasa Yoga</td><td style="color:var(--red)">否</td><td>土星非自宫/高升且非角宫</td></tr>
+      <tr><td>Ruchaka Yoga</td><td style="color:var(--yellow)">部分</td><td>火星在角宫但非自宫/高升，有类似效果</td></tr>
+      <tr><td>Malavya Yoga</td><td style="color:var(--red)">否</td><td>金星在自宫但非角宫</td></tr>
+      <tr><td>Kemadruma Yoga</td><td style="color:var(--accent3)">已打破</td><td>木星在月亮第十二位，打破此凶瑜伽</td></tr>
+      <tr><td>Shakata Yoga</td><td style="color:var(--accent3)">否（吉）</td><td>木星和月亮不在6/8关系</td></tr>
+      <tr><td>Dhana Yoga</td><td style="color:var(--yellow)">间接</td><td>二宫主和十一宫主有吉祥位置关系</td></tr>
+    </table>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<h1 id="s15">十五、Jaimini 体系补充分析</h1>
+<!-- ============================================================ -->
+
+<details>
+  <summary>Karakamsha 分析</summary>
+  <div class="inner">
+    <p>AK 金星在 Navamsa 中落入双子座，Karakamsha 在双子座。灵魂的目的与沟通、学习、写作、教学、商业或媒体相关。双子座由水星主管，进一步强化了智力活动在灵魂使命中的核心地位。</p>
+    <p>从 Karakamsha 算起的第十宫（双鱼座 Navamsa）——事业方面的灵魂目的可能与灵性、艺术、慈善或治愈相关。</p>
+  </div>
+</details>
+
+<details>
+  <summary>Arudha Lagna（AL）与 Upapada Lagna（UL）</summary>
+  <div class="inner">
+    <h4>AL 在双鱼座（十一宫）</h4>
+    <p>命主的公众形象和世俗地位与社交网络、收入和愿望实现相关。双鱼座的 AL 赋予命主在公众眼中的灵性、慈悲和艺术气质。火星在十一宫附近增强了公众形象中的行动力和勇气元素。</p>
+    <h4>UL 在射手座（八宫）</h4>
+    <p>婚姻可能涉及深层的转化和变革（八宫），配偶可能有哲学或宗教倾向（射手座）。UL 主星木星在四宫角宫——婚姻虽然经历挑战但有稳定基础。UL 的第二宫（摩羯座）由土星主管，土星逆行在二宫与 Maandi/Gulika 同宫——维持婚姻需要极大的耐心和努力。</p>
+  </div>
+</details>
+
+<details>
+  <summary>Arudha Pada（各宫世俗投影点）</summary>
+  <div class="inner">
+    <table>
+      <tr><th>Arudha</th><th>位置</th><th>含义</th></tr>
+      <tr><td>A1（Arudha Lagna）</td><td>双鱼座（11宫）</td><td>公众形象与社交网络、灵性气质相关</td></tr>
+      <tr><td>A2</td><td>水瓶座（10宫）</td><td>财富形象与事业地位紧密相关</td></tr>
+      <tr><td>A5</td><td>天蝎座（7宫）</td><td>智慧通过合作关系展现</td></tr>
+      <tr><td>A7（Darapada）</td><td>水瓶座（10宫）</td><td>可能通过工作认识配偶</td></tr>
+      <tr><td>A9</td><td>天蝎座（7宫）</td><td>运气与合作关系相关</td></tr>
+      <tr><td>A10（Rajyapada）</td><td>天秤座（6宫）</td><td>事业形象与服务、问题解决相关</td></tr>
+    </table>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<h1 id="s16">十六、Nakshatra（星宿）深度分析</h1>
+<!-- ============================================================ -->
+
+<details>
+  <summary>上升星宿：Rohini（毕宿）第四足</summary>
+  <div class="inner">
+    <p>Rohini 是月亮最喜爱的星宿。主宰神 Prajapati（造物主），赋予强大的创造力和物质化能力。动物象征是蛇（Serpent），代表智慧、转化和 Kundalini 能量。</p>
+    <p>第四足落入巨蟹 Navamsa，双重月亮影响——极度敏感的情感天线，能感知他人情绪，但也容易被他人情绪影响。</p>
+    <p><strong>Shakti：</strong>成长的力量（Rohana Shakti）——命主有能力让事物成长和繁荣。</p>
+  </div>
+</details>
+
+<details>
+  <summary>月亮星宿：Visakha（氐宿）第一足</summary>
+  <div class="inner">
+    <p>由木星主管，主宰神 Indra（天帝）和 Agni（火神）。赋予极强的目标导向性、竞争精神和转化能力。"有毒的树"暗示命主有能力将负面经历转化为成长的养分。</p>
+    <p>第一足落入白羊 Navamsa（火象），情绪上可能比较激烈——愤怒来得快去得也快。</p>
+    <p><strong>Shakti：</strong>达成的力量（Vyapana Shakti）——命主有能力实现自己设定的目标。</p>
+  </div>
+</details>
+
+<details>
+  <summary>AK 金星星宿：Visakha 第三足</summary>
+  <div class="inner">
+    <p>灵魂核心能量也带有 Visakha 的目标导向性，但第三足双子 Navamsa 将能量导向智力和沟通领域——灵魂的目标是通过智慧和沟通来实现和谐与美。</p>
+  </div>
+</details>
+
+<details>
+  <summary>土星星宿：Ardra（参宿）第四足</summary>
+  <div class="inner">
+    <p>由罗睺主管，主宰神 Rudra（暴风之神）。与风暴、破坏和随之而来的更新相关。土星在 Ardra 暗示财务和家庭领域可能经历"风暴"——旧结构被打破，新结构建立。</p>
+    <p>第四足巨蟹 Navamsa 赋予土星不寻常的情感深度——财务纪律可能源于对安全感的深层渴望。</p>
+    <p><strong>Shakti：</strong>努力的力量（Yatna Shakti）。</p>
+  </div>
+</details>
+
+<details>
+  <summary>火星星宿：Shatabhisha（室宿）第二足</summary>
+  <div class="inner">
+    <p>由罗睺主管，主宰神 Varuna（水神）。"百位医者"——与治愈、神秘知识和独立性相关。火星在 Shatabhisha 暗示事业能力带有治愈和服务色彩。</p>
+    <p>第二足金牛 Navamsa——行动力以实际结果为导向，事业成就最终转化为物质财富。</p>
+    <p><strong>Shakti：</strong>治愈的力量（Bheshaja Shakti）。</p>
+  </div>
+</details>
+
+<details>
+  <summary>木星星宿：Purva Phalguni（前发宿）第二足</summary>
+  <div class="inner">
+    <p>由金星主管，主宰神 Bhaga（财富和婚姻之神）。与创造力、享受、休息相关。木星在 Purva Phalguni 暗示智慧和信仰带有享受和创造力色彩。</p>
+    <p>第二足处女 Navamsa——智慧表达方式精确、实用、服务导向。</p>
+    <p><strong>Shakti：</strong>创造的力量（Prajanana Shakti）。</p>
+  </div>
+</details>
+
+<details>
+  <summary>水星 & 太阳星宿：Swati（角宿）第一足</summary>
+  <div class="inner">
+    <p>由罗睺主管，主宰神 Vayu（风神）。"独立的"——与独立、灵活、适应力和商业才能相关。太阳和水星同星宿同足强化了 Budha-Aditya Yoga 效果。</p>
+    <p>太阳在 Swati（罗睺主管）处于不舒适位置——自我认同方面可能经历波动。</p>
+    <p><strong>Shakti：</strong>散播的力量（Pradhvamsa Shakti）。</p>
+  </div>
+</details>
+
+<details>
+  <summary>罗睺星宿：Krittika（昴宿）第一足</summary>
+  <div class="inner">
+    <p>由太阳主管，主宰神 Agni（火神）。"切割者"——与火、净化、尖锐判断力和真相相关。罗睺在 Krittika 暗示对真相和净化有强烈渴望。作为 DK，配偶可能直言不讳、有判断力。</p>
+    <p>第一足射手 Navamsa（Pushkara Navamsa）——探索能量导向哲学和灵性领域。</p>
+    <p><strong>Shakti：</strong>燃烧的力量（Dahana Shakti）——命主有能力"烧掉"不再需要的东西。</p>
+  </div>
+</details>
+
+<h3>星宿联系网络</h3>
+<div class="card info">
+  <p><strong>网络一（木星-金星核心）：</strong>上升 Rohini（月亮主管）→ 月亮在 Visakha（木星主管）→ 木星在 P.Phalguni（金星主管）→ 金星在 Visakha（木星主管）。情感、灵魂、智慧深度交织，木星在四宫是核心节点。</p>
+  <p><strong>网络二（罗睺核心）：</strong>土星在 Ardra（罗睺主管）→ 罗睺在 Krittika（太阳主管）→ 太阳在 Swati（罗睺主管）。火星在 Shatabhisha（罗睺主管）、水星在 Swati（罗睺主管）也指向罗睺。事业、自我、行动都以罗睺为核心。</p>
+  <p><strong>交汇点：</strong>如何将灵性智慧（网络一）融入世俗成就（网络二）。</p>
+</div>
+
+<!-- ============================================================ -->
+<h1 id="s17">十七、Nadi 占星补充分析</h1>
+<!-- ============================================================ -->
+
+<details>
+  <summary>Bhrigu Bindu（布里古点）</summary>
+  <div class="inner">
+    <p>罗睺（白羊 27°19'）和月亮（天秤 22°13'）的中点 = 巨蟹座 24°46'，落在第三宫。</p>
+    <p>命主的人生关键转折点和重要事件往往与三宫事务相关——勇气、沟通、短途旅行、自我努力。当行运木星经过巨蟹座 24°46' 附近时，可能触发重要的积极事件。</p>
+    <p>Bhrigu Bindu 落在 Ashlesha 星宿（水蛇星宿，水星主管），与深层智慧、神秘知识和转化能力相关。蛇象征与 Rohini 上升的蛇象征形成呼应。</p>
+  </div>
+</details>
+
+<details>
+  <summary>Yogi 点与 Avayogi 点</summary>
+  <div class="inner">
+    <table>
+      <tr><th>项目</th><th>位置</th><th>星宿</th><th>行星</th><th>含义</th></tr>
+      <tr><td>Yogi 点</td><td>狮子座 4°18'</td><td>Magha</td><td style="color:var(--accent3)">Ketu（Yogi 行星）</td><td>好运来自灵性洞察力、放下执着和前世功德</td></tr>
+      <tr><td>Avayogi 点</td><td>水瓶座 10°58'</td><td>Shatabhisha</td><td style="color:var(--red)">罗睺（Avayogi 行星）</td><td>障碍来自世俗欲望、困惑、过度扩张</td></tr>
+    </table>
+    <div class="card good">
+      <p>Yogi 行星 Ketu 与 AK 金星合相——好运来自灵性修行和内在成长。火星接近 Avayogi 点（水瓶座 11°27' vs 10°58'），事业方面可能遇到意外障碍。</p>
+      <p><strong>核心方向：</strong>向内（Ketu）而非向外（罗睺）寻找真正的成功和满足。</p>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<h1 id="s18">十八、Sudarshana Chakra 三重轮盘分析</h1>
+<!-- ============================================================ -->
+
+<h2>从月亮（天秤座）看各宫</h2>
+<table>
+  <tr><th>宫位</th><th>星座</th><th>行星</th><th>情绪层面含义</th></tr>
+  <tr><td>1宫</td><td>天秤</td><td>太阳、月亮、水星、金星、Ketu</td><td>内在世界极为丰富但可能因太多内在声音而困惑</td></tr>
+  <tr><td>5宫</td><td>水瓶</td><td>火星</td><td>直觉力和创造力由火星驱动，直接果断</td></tr>
+  <tr><td>7宫</td><td>白羊</td><td>罗睺</td><td>关系中有强烈渴望和不安全感</td></tr>
+  <tr><td>9宫</td><td>双子</td><td>土星(R)、Maandi、Gulika</td><td>信仰体系经历严峻考验</td></tr>
+  <tr><td>11宫</td><td>狮子</td><td>木星</td><td>情绪满足感来自学习、成长和帮助他人</td></tr>
+</table>
+
+<p>太阳和月亮同在天秤座——命主出生在新月附近。意识（太阳）和潜意识（月亮）高度融合，外在表达和内在感受之间没有太大分裂。月亮距太阳 13°28'，刚刚超出燃烧范围（12°），但仍受太阳强烈影响。</p>
+
+<h2>Sudarshana 年度推进（2025年）</h2>
+<p>命主当前约 21-22 岁。从上升推进第 22 年 → 第十宫（水瓶座，火星所在）。从月亮/太阳推进第 22 年 → 巨蟹座（Bhrigu Bindu 所在）。</p>
+<div class="card info">
+  <p><strong>2025年核心主题：</strong>事业行动（上升推进到火星所在的十宫）+ 情绪层面的深层转化（月亮推进到巨蟹座）。与罗睺/土星子运的严肃建设主题一致。</p>
+</div>
+
+<!-- ============================================================ -->
+<h1 id="s19">十九、特殊检查</h1>
+<!-- ============================================================ -->
+
+<details>
+  <summary>Kala Sarpa Yoga 检查</summary>
+  <div class="inner">
+    <p>罗睺在白羊座 27°19'，Ketu 在天秤座 27°19'。</p>
+    <p>从 Ketu 到罗睺的半圆（天蝎→白羊）：仅火星在此半圆内。从罗睺到 Ketu 的半圆（金牛→天秤）：其余所有行星在此半圆内。</p>
+    <p>火星"打破"了 Kala Sarpa Yoga——命主没有完整的 Kala Sarpa Yoga。但有"几乎 Kala Sarpa"的倾向，仍带有一些特征：人生中可能经历突然的起伏、被命运推动的感觉。火星在十宫的强大 Shadbala 正是"打破"力量的体现。</p>
+  </div>
+</details>
+
+<details>
+  <summary>Graha Yuddha（行星战争）检查</summary>
+  <div class="inner">
+    <p><strong>水星 Combust（燃烧）：</strong>水星距太阳 0°43'，在 Combustion 范围内。水星主管五宫（智慧）和二宫（财富），Combust 意味着这些领域的潜力虽然存在（五宫 SAV 42分），但表达可能受阻——可能知道答案但难以清晰表达，有好想法但缺乏自信去实施。</p>
+    <p><strong>金星与 Ketu 紧密合相：</strong>相距 0°25'，但 Ketu 不参与 Graha Yuddha。</p>
+    <p>其他行星之间无 Graha Yuddha。</p>
+  </div>
+</details>
+
+<details>
+  <summary>Gulika / Maandi 影响</summary>
+  <div class="inner">
+    <p>Gulika 在双子座 10°06'，Maandi 在双子座 16°53'，两者都在二宫与土星逆行同宫，形成"三重土星影响"。</p>
+    <p>Gulika（土星"毒点"）在二宫：言语中可能无意中伤害他人；财务方面可能有隐藏陷阱；家庭环境中可能有未被察觉的紧张因素。</p>
+    <p>Maandi 在二宫进一步强化了财务和家庭方面的延迟主题。但土星的纪律和耐心最终会带来稳固的结果，过程确实漫长和艰辛。</p>
+  </div>
+</details>
+
+<details>
+  <summary>敏感度数：第22 Drekkana 与第64 Navamsa</summary>
+  <div class="inner">
+    <p><strong>第22 Drekkana（从上升算起）：</strong>上升金牛座，第22 Drekkana 落在射手座第一 Drekkana（0°-10°）。射手座由木星主管——当行运行星经过射手座 0°-10° 时，需要注意健康和安全。</p>
+    <p><strong>第64 Navamsa（从月亮算起）：</strong>月亮在天秤座 22°13'，第64 Navamsa 落在巨蟹座第一 Navamsa。巨蟹座由月亮主管——当行运行星经过巨蟹座 0°-3°20' 时，需要注意健康和安全。</p>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<h1 id="s20">二十、行星成熟年龄与关键时间节点</h1>
+<!-- ============================================================ -->
+
+<table>
+  <tr><th>行星</th><th>成熟年龄</th><th>对应年份</th><th>当前状态（2026年）</th><th>预期影响</th></tr>
+  <tr><td>木星</td><td>16岁</td><td>2019年</td><td style="color:var(--accent3)">已成熟 ✓</td><td>教育和信仰的觉醒，恰逢罗睺大运开始</td></tr>
+  <tr><td>太阳</td><td>21岁</td><td>2024年</td><td style="color:var(--accent3)">已成熟 ✓</td><td>自我认同的挑战和重建，恰逢罗睺/土星子运开始</td></tr>
+  <tr><td>月亮</td><td>24岁</td><td>2027年</td><td style="color:var(--accent)">即将到来</td><td>情绪成熟和心理健康的转折点，恰逢罗睺/水星子运开始</td></tr>
+  <tr><td>金星</td><td>25岁</td><td>2028年</td><td>未到</td><td>关系和价值观的成熟，AK 金星能量完全激活</td></tr>
+  <tr><td>火星</td><td>28岁</td><td>2031年</td><td>未到</td><td>行动力和事业野心的巅峰，恰逢罗睺/金星子运中期</td></tr>
+  <tr><td>水星</td><td>32岁</td><td>2035年</td><td>未到</td><td>智力和沟通能力完全成熟，五宫潜力充分激活</td></tr>
+  <tr><td>土星</td><td>36岁</td><td>2039年</td><td>未到</td><td>事业成就和社会责任确立，Yogakaraka 能量完全表达</td></tr>
+  <tr><td>罗睺</td><td>42岁</td><td>2045年</td><td>未到</td><td>世俗欲望和海外经历的整合</td></tr>
+  <tr><td>Ketu</td><td>48岁</td><td>2051年</td><td>未到</td><td>灵性洞察力深化，Yogi 行星能量完全表达</td></tr>
+</table>
+
+<div class="card warn">
+  <h3>2026年当前定位</h3>
+  <p>命主当前约 22-23 岁，正处于<strong>罗睺/土星子运</strong>（2024.6 - 2027.4）中段。太阳已于2024年成熟（可能经历了自我认同的重大事件），月亮将于2027年成熟——未来一年是情绪层面的关键转折期。</p>
+  <p>距离下一个子运切换（罗睺/水星，2027.4）还有约一年。当前阶段的核心任务是：在土星的纪律下完成学业和专业基础的建设，为2027年开始的突破期做好准备。</p>
+</div>
+
+<h2>未来十年关键时间节点（2026-2036）</h2>
+<table>
+  <tr><th>年份</th><th>年龄</th><th>大运/子运</th><th>行星成熟</th><th>预期事件</th></tr>
+  <tr><td>2026</td><td>22-23</td><td>罗睺/土星（中段）</td><td>—</td><td>学业压力高峰，财务纪律建立</td></tr>
+  <tr><td>2027</td><td>23-24</td><td>罗睺/土星→罗睺/水星</td><td style="color:var(--accent)">月亮成熟（24岁）</td><td>子运切换 + 月亮成熟 = 重大转折年</td></tr>
+  <tr><td>2028</td><td>24-25</td><td>罗睺/水星</td><td style="color:var(--accent)">金星成熟（25岁）</td><td>学业突破，AK 金星激活，关系觉醒</td></tr>
+  <tr><td>2029</td><td>25-26</td><td>罗睺/水星→罗睺/Ketu</td><td>—</td><td>专业认证获得，灵性转化开始</td></tr>
+  <tr><td>2030</td><td>26-27</td><td>罗睺/Ketu→罗睺/金星</td><td>—</td><td>深刻灵性体验，婚姻关键期开始</td></tr>
+  <tr><td>2031</td><td>27-28</td><td>罗睺/金星</td><td style="color:var(--accent)">火星成熟（28岁）</td><td>婚姻事件可能发生，事业突破</td></tr>
+  <tr><td>2032</td><td>28-29</td><td>罗睺/金星</td><td>—</td><td>婚姻和事业的深化</td></tr>
+  <tr><td>2033</td><td>29-30</td><td>罗睺/金星→罗睺/太阳</td><td>—</td><td>子女可能到来，自信挑战期开始</td></tr>
+  <tr><td>2034</td><td>30-31</td><td>罗睺/太阳→罗睺/月亮</td><td>—</td><td style="color:var(--red)">心理健康高危期开始，需提前准备</td></tr>
+  <tr><td>2035</td><td>31-32</td><td>罗睺/月亮</td><td style="color:var(--accent)">水星成熟（32岁）</td><td>情绪挑战 + 智力成熟的矛盾期</td></tr>
+  <tr><td>2036</td><td>32-33</td><td>罗睺/月亮→罗睺/火星</td><td>—</td><td>情绪挑战结束，事业行动力巅峰</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h1 id="s21">二十一、补救措施（Remedial Measures）</h1>
+<!-- ============================================================ -->
+
+<h2>按优先级排列的补救建议</h2>
+
+<details>
+  <summary>🔵 最高优先：蓝宝石（Blue Sapphire）— 加强土星 Yogakaraka</summary>
+  <div class="inner">
+    <p>土星作为 Yogakaraka（九宫和十宫主），加强土星几乎总是对金牛上升的人有利。蓝宝石可以加速事业发展、增强纪律性和耐心。</p>
+    <table>
+      <tr><th>项目</th><th>建议</th></tr>
+      <tr><td>宝石</td><td>天然蓝宝石（Blue Sapphire / Neelam），至少3克拉</td></tr>
+      <tr><td>镶嵌</td><td>银质或五金合金</td></tr>
+      <tr><td>佩戴手指</td><td>右手中指</td></tr>
+      <tr><td>佩戴时间</td><td>周六日出前</td></tr>
+      <tr><td>注意事项</td><td>蓝宝石能量强大，建议先试戴3-5天观察反应，确认无不良反应后再长期佩戴</td></tr>
+    </table>
+  </div>
+</details>
+
+<details>
+  <summary>☀️ 高优先：太阳补救 — 缓解太阳落陷</summary>
+  <div class="inner">
+    <p>每天日出时面向太阳做 Surya Namaskar（拜日式瑜伽），至少12轮。这是最直接有效的太阳补救措施。</p>
+    <p>周日可进行太阳相关慈善——向需要帮助的人提供食物（尤其是小麦制品）。</p>
+    <p>Gayatri Mantra 是太阳的核心咒语，可帮助缓解太阳落陷影响。</p>
+    <p>佩戴红宝石（Ruby）需谨慎——太阳是四宫主但落陷在六宫，可能同时激活积极和困难能量。建议在专业占星师指导下决定。</p>
+  </div>
+</details>
+
+<details>
+  <summary>🌙 高优先：月亮补救 — 改善心理健康</summary>
+  <div class="inner">
+    <p>每天晚上进行冥想或 Pranayama（呼吸法），尤其是 Chandra Bhedana（左鼻孔呼吸法）。</p>
+    <p>周一可进行月亮相关慈善——向需要帮助的人提供牛奶或白色食物。</p>
+    <p>保持与水的连接——月光下散步、水边冥想或定期游泳。</p>
+    <p>佩戴珍珠（Pearl）<strong>不建议</strong>——月亮主管三宫且在六宫状态不佳，佩戴可能加重六宫困难。</p>
+  </div>
+</details>
+
+<details>
+  <summary>♀️ 中等优先：金星补救 — 激活 AK 能量</summary>
+  <div class="inner">
+    <p>培养艺术和美学方面的兴趣——绘画、音乐、设计或任何创造性活动。</p>
+    <p>周五可进行金星相关慈善——向需要帮助的人提供甜食或白色衣物。</p>
+    <p>佩戴钻石（Diamond）或白色蓝宝石（White Sapphire）可以考虑——金星是上升主星且在自宫。但金星也主管六宫，佩戴前应咨询专业占星师。</p>
+  </div>
+</details>
+
+<details>
+  <summary>♂️ 低优先：火星平衡</summary>
+  <div class="inner">
+    <p>火星 Shadbala 最强，通常不需要额外加强。但火星接近 Avayogi 点，需要一些平衡。</p>
+    <p>保持规律体育锻炼——火星能量需要通过身体活动释放。周二可进行火星相关慈善——提供红色扁豆或红色物品。</p>
+  </div>
+</details>
+
+<details>
+  <summary>🕉️ 通用补救：Mantra 修行</summary>
+  <div class="inner">
+    <p>鉴于五宫 SAV 42分（最高）且 Yogi 行星是 Ketu，Mantra 修行对命主特别有效。</p>
+    <table>
+      <tr><th>Mantra</th><th>功效</th><th>建议频率</th></tr>
+      <tr><td>Maha Mrityunjaya Mantra</td><td>同时加强太阳（健康活力）和月亮（情绪心理健康）</td><td>每天至少108遍</td></tr>
+      <tr><td>Gayatri Mantra</td><td>太阳核心咒语，缓解太阳落陷</td><td>每天至少108遍</td></tr>
+      <tr><td>个人冥想</td><td>Ketu 作为 Yogi 行星，静默冥想直接激活好运能量</td><td>每天至少15分钟</td></tr>
+    </table>
+    <p>定期的慈善和服务——六宫行星聚集暗示命主通过服务他人来化解自身困难。志愿服务、慈善捐赠或帮助弱势群体都是有效的补救措施。</p>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<h1 id="s22">二十二、综合评分总览</h1>
+<!-- ============================================================ -->
+
+<h2>各领域评分</h2>
+
+<div class="score-bar"><span class="label">智慧/学习</span><div class="bar-bg"><div class="bar-fill" style="width:95%"></div></div><span class="val">9.5/10</span></div>
+<div class="score-bar"><span class="label">事业潜力</span><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div><span class="val">8.5/10</span></div>
+<div class="score-bar"><span class="label">母亲关系</span><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div><span class="val">8.5/10</span></div>
+<div class="score-bar"><span class="label">海外发展</span><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="val">8/10</span></div>
+<div class="score-bar"><span class="label">外貌魅力</span><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div><span class="val">7.5/10</span></div>
+<div class="score-bar"><span class="label">子女</span><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div><span class="val">7.5/10</span></div>
+<div class="score-bar"><span class="label">灵性潜力</span><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div><span class="val">7.5/10</span></div>
+<div class="score-bar"><span class="label">社交网络</span><div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div><span class="val">7/10</span></div>
+<div class="score-bar"><span class="label">不动产</span><div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div><span class="val">7/10</span></div>
+<div class="score-bar"><span class="label">财富积累</span><div class="bar-bg"><div class="bar-fill" style="width:65%"></div></div><span class="val">6.5/10</span></div>
+<div class="score-bar"><span class="label">婚姻</span><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="val">6/10</span></div>
+<div class="score-bar"><span class="label">身体健康</span><div class="bar-bg"><div class="bar-fill" style="width:50%"></div></div><span class="val">5/10</span></div>
+<div class="score-bar"><span class="label">心理健康</span><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="val">4/10</span></div>
+<div class="score-bar"><span class="label">父亲关系</span><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="val">4/10</span></div>
+
+<h2>核心优势与挑战</h2>
+<table>
+  <tr><th>核心优势</th><th>核心挑战</th></tr>
+  <tr><td>五宫 SAV 42分——卓越的智慧和学习能力</td><td>月亮 BAV 1分 / KashtaPhala 最高——心理健康脆弱</td></tr>
+  <tr><td>火星 Shadbala 最强——强大的行动力和事业能力</td><td>太阳落陷 / IshtaPhala 最低——自信和权威方面的挑战</td></tr>
+  <tr><td>土星 Yogakaraka——事业最终成就有保障</td><td>一宫和六宫 SAV 极低——体质和六宫事务的环境阻力</td></tr>
+  <tr><td>三颗行星在 Pushkara Navamsa——深层业力祝福</td><td>六宫五颗行星聚集——大量能量被导向困难领域</td></tr>
+  <tr><td>Neechabhanga Raja Yoga——困难后的超越</td><td>土星逆行 + Maandi/Gulika 在二宫——财务和家庭的延迟</td></tr>
+  <tr><td>Yogi 行星 Ketu 与 AK 合相——灵性修行带来好运</td><td>水星 Combust——智力表达受阻</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h1 id="s23">二十三、最终忠告</h1>
+<!-- ============================================================ -->
+
+<div class="card good">
+  <h3>一、通过困难来成长</h3>
+  <p>六宫的行星聚集不是命运的惩罚，而是灵魂选择的成长路径。每一次健康的挑战、每一次竞争的压力、每一次服务他人的机会，都是灵魂在完成它的功课。命主越早接受这个事实，就越能从困难中提取力量而非被困难所消耗。</p>
+</div>
+
+<div class="card good">
+  <h3>二、智慧是最大的宝藏</h3>
+  <p>五宫 SAV 42分是命主前世积累的最大功德在今生的体现。无论人生遇到什么困难，智慧和学习能力始终是最可靠的资源。投资于教育和知识的积累永远不会错。</p>
+</div>
+
+<div class="card danger">
+  <h3>三、心理健康是最优先关注的领域</h3>
+  <p>月亮在六宫的所有负面指标都指向情绪和心理层面的脆弱性。建立规律的心理保健习惯（冥想、运动、充足睡眠、必要时寻求专业帮助）不是可选的，而是必须的。这不是软弱的表现，而是智慧的选择。尤其需要在罗睺/月亮子运（2034-2036）之前就建立好支持系统。</p>
+</div>
+
+<div class="card info">
+  <h3>四、土星的祝福需要时间</h3>
+  <p>事业成就和社会地位不会在年轻时就完全实现——土星的本质是延迟但最终给予。36岁（土星成熟年龄，2039年）之后，命主将开始收获多年努力的果实。在此之前，保持耐心和纪律是关键。</p>
+</div>
+
+<div class="card warn">
+  <h3>五、婚姻需要意识和努力</h3>
+  <p>金星与 Ketu 在六宫的合相、罗睺 DK 在十二宫、七宫 SAV 偏低——婚姻不会是"自动幸福"的。但三颗行星在 Pushkara Navamsa 说明深层业力支持存在。命主需要在关系中保持意识——意识到理想化倾向（Ketu），意识到对"不同"的渴望（罗睺），意识到通过服务和解决问题来深化关系的需要（六宫）。最佳婚姻窗口：27-30岁（2030-2033）。</p>
+</div>
+
+<div class="card info">
+  <h3>六、灵性修行是隐藏主线</h3>
+  <p>Yogi 行星 Ketu 与 AK 金星合相、罗睺在十二宫、木星在四宫——灵性成长是人生中最深层的主题。即使命主不认为自己是"灵性的人"，生活本身也会不断将命主推向灵性觉醒的方向。接受这个方向，而非抗拒它，将使人生所有其他领域都变得更加顺畅。</p>
+</div>
+
+<div class="card good">
+  <h3>七、海外发展强烈建议</h3>
+  <p>罗睺在十二宫高 SAV、火星主管十二宫且 Shadbala 最强、D-10 暗示国际合作——所有指标都指向海外是命主事业和人生发展的最佳舞台。如果有机会出国学习或工作，应该积极把握。</p>
+</div>
+
+<div class="card good">
+  <h3>八、信任成长的力量</h3>
+  <p>Rohini 星宿的核心教导是"成长的力量"（Rohana Shakti）。命主天生就有让事物成长和繁荣的能力——无论是知识、关系、事业还是灵性理解。这种力量不会因为困难而消失，反而会因为困难而变得更加强大。信任这种力量，信任成长的过程，信任灵魂选择的道路。</p>
+</div>
+
+<!-- ============================================================ -->
+<h1>附录：分析方法论说明</h1>
+<!-- ============================================================ -->
+
+<div class="card">
+  <p>本报告涵盖以下分析维度：</p>
+  <p>Rasi 盘（本命盘）完整分析 · SAV/BAV 八分力量 · Shadbala 六种力量 · IshtaPhala / KashtaPhala 吉凶果实 · Bhava Bala 宫位力量 · Vimshottari Dasha 大运系统（含所有子运） · D-2 至 D-60 主要分盘（D-2 Hora、D-4 Chaturthamsa、D-7 Saptamsa、D-9 Navamsa、D-10 Dasamsa、D-12 Dwadasamsa、D-16 Shodasamsa、D-20 Vimsamsa） · Nakshatra 星宿层面深度分析 · Jaimini 体系（Chara Karakas、Arudha Padas、Karakamsha、Upapada Lagna） · Nadi 占星（Bhrigu Bindu、Yogi/Avayogi 点） · Sudarshana Chakra 三重轮盘 · 瑜伽组合（Budha-Aditya、Viparita Raja、Neechabhanga Raja、Raja Yoga 等） · Graha Yuddha 行星战争 · Kala Sarpa Yoga 检查 · Gulika/Maandi 分析 · 行星成熟年龄 · 补救措施建议。</p>
+  <p>所有分析均基于南印度传统和 B.V. Raman 学派的方法论。出生数据：<strong>2003年10月26日</strong>，夜间出生，Lahiri Ayanamsa。</p>
+</div>
+
+<p style="text-align:center; color:var(--border); margin-top:60px; font-size:13px;">
+  — 报告完毕 —<br>
+  生成时间：2026年 · 基于 Vedic 占星南印度传统 / B.V. Raman 学派
+</p>
+
+</div><!-- end container -->
+
+</body>
+</html>
